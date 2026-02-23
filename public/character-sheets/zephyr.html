@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zephyr "Tormenta" Blackforge - Cronicas del Eter y la Raiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-accent: #38bdf8;
+      --color-eter: #0ea5e9;
+      --color-raiz: #d946ef;
+      --color-icor: #06b6d4;
+      --color-icor-glow: #67e8f9;
+      --color-hextech-gold: #fbbf24;
+      --color-hextech-brass: #b45309;
+      --color-glitch-cyan: #00ffff;
+      --color-glitch-magenta: #ff00ff;
+      --color-mycelia: #84cc16;
+      --color-abismo: #7c3aed;
+      --accent: #ff00ff;
+      --accent-rgb: 255, 0, 255;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.7;
+      font-size: 15px;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(var(--accent-rgb), 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(14, 165, 233, 0.03) 0%, transparent 50%);
+    }
+    .sheet { max-width: 1200px; margin: 0 auto; padding: 2rem 2rem; }
+
+    /* === HERO BANNER (portrait) === */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 2px solid rgba(var(--accent-rgb), 0.4);
+      margin-bottom: 2rem;
+      animation: pulse-glow 5s ease-in-out infinite;
+    }
+    .hero-banner img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg-primary) 0%, rgba(15,23,42,0.6) 30%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-banner::before, .hero-banner::after {
+      content: ''; position: absolute; width: 30px; height: 30px;
+      border: 2px solid var(--accent); z-index: 2; opacity: 0.6;
+    }
+    .hero-banner::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+    .hero-banner::after { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+    .hero-name {
+      position: absolute; bottom: 1.5rem; left: 2rem; z-index: 3;
+    }
+    .hero-name h1 {
+      font-family: var(--font-display); font-size: 3rem; font-weight: 800;
+      color: #fff; line-height: 1.1; letter-spacing: 0.02em;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8), 0 0 40px rgba(var(--accent-rgb), 0.4);
+    }
+    .hero-name p {
+      font-family: var(--font-display); font-size: 1.1rem; color: var(--accent);
+      font-weight: 500; margin-top: 0.25rem; letter-spacing: 0.05em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.15); }
+      50% { box-shadow: 0 0 35px rgba(var(--accent-rgb), 0.3), 0 0 70px rgba(var(--accent-rgb), 0.08); }
+    }
+
+    /* === HEADER INFO BAR === */
+    .info-bar {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--bg-tertiary);
+      margin-bottom: 2rem; position: relative;
+    }
+    body.glitch-minor .info-bar {
+      border-left: 4px solid rgba(var(--accent-rgb), 0.5); padding-left: 1.25rem;
+    }
+    .info-bar-content { flex: 1; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 0.25rem 0.7rem;
+      border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;
+      border: 1px solid var(--bg-tertiary); background: rgba(0,0,0,0.3); color: var(--text-muted);
+    }
+    .tag-class { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); }
+    .tag-race { color: var(--color-eter); border-color: rgba(14,165,233,0.3); }
+    .tag-level { color: #4ade80; border-color: rgba(74,222,128,0.3); }
+
+    .header-stats-quick { display: flex; gap: 1rem; flex-shrink: 0; }
+    .quick-stat {
+      text-align: center; padding: 0.75rem 1.25rem; background: var(--bg-secondary);
+      border: 1px solid var(--bg-tertiary); border-radius: 0.75rem; min-width: 80px;
+    }
+    .quick-stat-icon { display: block; font-size: 1.3rem; margin-bottom: 0.15rem; }
+    .quick-stat-value {
+      display: block; font-family: var(--font-display); font-size: 1.4rem;
+      font-weight: 700; color: var(--text-primary);
+    }
+    .quick-stat-label {
+      display: block; font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .quick-stat.hp .quick-stat-value { color: #4ade80; }
+    .quick-stat.ac .quick-stat-value { color: var(--color-eter); }
+    .quick-stat.prof .quick-stat-value { color: var(--accent); }
+
+    .glitch-badge {
+      position: absolute; top: 0; right: 0; font-family: var(--font-mono);
+      font-size: 0.7rem; padding: 0.25rem 0.75rem; border-radius: 9999px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .glitch-none { color: #4ade80; background: rgba(22,163,74,0.2); border: 1px solid rgba(22,163,74,0.3); }
+    .glitch-minor { color: #22d3ee; background: rgba(6,182,212,0.2); border: 1px solid rgba(6,182,212,0.3); }
+    .glitch-moderate { color: #fbbf24; background: rgba(251,191,36,0.2); border: 1px solid rgba(251,191,36,0.3); }
+
+    /* === MAIN GRID === */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+    .full-width { grid-column: 1 / -1; }
+
+    /* === CARDS === */
+    .card {
+      background: var(--bg-secondary); border: 1px solid var(--bg-tertiary);
+      border-radius: 0.75rem; overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      border-color: rgba(var(--accent-rgb), 0.35);
+      box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.06);
+    }
+    .card-title {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+      color: var(--text-primary); padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--bg-tertiary); display: flex;
+      align-items: center; gap: 0.6rem; letter-spacing: 0.03em;
+    }
+    .card-title::before {
+      content: ''; width: 3px; height: 1.2em; background: var(--accent);
+      border-radius: 2px; box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.5); flex-shrink: 0;
+    }
+    .card-body { padding: 1.25rem; }
+
+    /* === ABILITY SCORES === */
+    .ability-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; padding: 1.25rem;
+    }
+    .ability-score {
+      background: rgba(0,0,0,0.3); border: 1px solid var(--bg-tertiary);
+      border-radius: 0.5rem; padding: 0.75rem 0.5rem; text-align: center;
+      transition: border-color 0.2s ease;
+    }
+    .ability-score:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+    .ability-label {
+      display: block; font-family: var(--font-mono); font-size: 0.65rem;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .ability-value {
+      display: block; font-size: 1.75rem; font-weight: 700; color: var(--text-primary); line-height: 1.2;
+    }
+    .ability-mod {
+      display: block; font-family: var(--font-mono); font-size: 0.85rem;
+      font-weight: 600; margin-top: 0.15rem;
+    }
+    .mod-pos { color: #4ade80; } .mod-neg { color: #f87171; } .mod-zero { color: var(--text-muted); }
+
+    /* === ITEMS (expanded) === */
+    .item-card {
+      background: rgba(0,0,0,0.2); border: 1px solid var(--bg-tertiary);
+      border-radius: 0.6rem; padding: 1rem 1.15rem; margin-bottom: 0.75rem;
+      transition: border-color 0.2s;
+    }
+    .item-card:last-child { margin-bottom: 0; }
+    .item-card:hover { border-color: rgba(var(--accent-rgb), 0.3); }
+    .item-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;
+    }
+    .item-name {
+      font-family: var(--font-display); font-size: 0.95rem; font-weight: 600;
+      color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;
+    }
+    .item-rarity {
+      font-family: var(--font-mono); font-size: 0.6rem; padding: 0.15rem 0.55rem;
+      border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .rarity-common { color: #9ca3af; background: rgba(156,163,175,0.15); border: 1px solid rgba(156,163,175,0.2); }
+    .rarity-uncommon { color: #4ade80; background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.2); }
+    .rarity-rare { color: #60a5fa; background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.2); }
+    .rarity-very_rare { color: #c084fc; background: rgba(192,132,252,0.12); border: 1px solid rgba(192,132,252,0.2); }
+    .item-type {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .item-desc {
+      font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.6rem;
+    }
+    .item-props { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .item-prop {
+      font-family: var(--font-mono); font-size: 0.68rem; padding: 0.2rem 0.6rem;
+      border-radius: 0.4rem; background: rgba(var(--accent-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-rgb), 0.15); color: var(--accent);
+    }
+    .item-damage {
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+      color: #f87171; display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .item-meta {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem; color: var(--text-muted);
+      margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .item-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .item-evolution {
+      margin-top: 0.6rem; padding: 0.65rem 0.85rem;
+      background: rgba(var(--accent-rgb), 0.05); border-radius: 0.4rem;
+      border-left: 3px solid rgba(var(--accent-rgb), 0.3);
+    }
+    .item-evolution-title {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem;
+    }
+    .item-evolution-text {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;
+    }
+    .hextech-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; padding: 0.12rem 0.45rem;
+      border-radius: 0.3rem; background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.2); color: var(--color-hextech-gold);
+    }
+
+    /* === ROLE === */
+    .role-primary {
+      font-family: var(--font-display); font-size: 1.15rem; color: var(--accent);
+      font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .role-paths { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .role-path {
+      font-family: var(--font-mono); font-size: 0.75rem; padding: 0.3rem 0.75rem;
+      border-radius: 0.5rem; background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.25); color: var(--accent);
+    }
+
+    /* === DESCRIPTION === */
+    .description-text {
+      font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8; padding: 1.25rem;
+    }
+
+    /* === CORRUPTION === */
+    .corruption-indicators { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .corruption-badge {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 0.25rem 0.7rem;
+      border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .corruption-icor { color: var(--color-icor-glow); background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3); }
+    .corruption-hextech { color: var(--color-hextech-gold); background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.3); }
+    .corruption-spore { color: var(--color-mycelia); background: rgba(132,204,22,0.15); border: 1px solid rgba(132,204,22,0.3); }
+
+    /* === STATUS BAR === */
+    .status-bar { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; }
+    .status-bar-label { font-size: 0.8rem; color: var(--text-muted); min-width: 110px; font-family: var(--font-mono); }
+    .status-bar-track {
+      flex: 1; height: 10px; background: rgba(0,0,0,0.4);
+      border-radius: 5px; overflow: hidden; border: 1px solid var(--bg-tertiary);
+    }
+    .status-bar-fill {
+      height: 100%; border-radius: 5px;
+      background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.6));
+      box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.5);
+    }
+    .status-bar-fill.icor-fill {
+      background: linear-gradient(90deg, var(--color-icor), var(--color-icor-glow));
+      box-shadow: 0 0 8px rgba(6,182,212,0.5);
+    }
+    .status-bar-fill.fusion-fill {
+      background: linear-gradient(90deg, var(--color-glitch-magenta), #a855f7);
+      box-shadow: 0 0 8px rgba(255,0,255,0.5);
+    }
+    .status-bar-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; min-width: 40px; text-align: right; }
+
+    /* === SPECIAL MECHANIC === */
+    .special-info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .special-info-row:last-child { border-bottom: none; }
+    .special-label { font-size: 0.88rem; color: var(--text-muted); }
+    .special-value { font-size: 0.9rem; color: var(--text-primary); font-weight: 500; }
+    .special-section { margin-top: 1rem; }
+    .special-subtitle {
+      font-family: var(--font-display); font-size: 0.8rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;
+    }
+    .special-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* === NARRATIVE === */
+    .narrative-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: 1.25rem; }
+    .narrative-section h3 {
+      font-family: var(--font-display); font-size: 0.85rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .goals-list, .connections-list { list-style: none; padding: 0; }
+    .goals-list li, .connections-list li {
+      font-size: 0.88rem; color: var(--text-secondary); padding: 0.4rem 0;
+      padding-left: 1.4rem; position: relative; line-height: 1.5;
+    }
+    .goals-list li::before { content: '\25B9'; position: absolute; left: 0; color: var(--accent); }
+    .connections-list li::before { content: '\25CB'; position: absolute; left: 0; color: var(--accent); }
+    .secrets-list { list-style: none; padding: 0; }
+    .secret {
+      position: relative; padding: 0.65rem 1rem 0.65rem 2.25rem;
+      background: rgba(var(--accent-rgb), 0.05); border-left: 3px solid rgba(var(--accent-rgb), 0.3);
+      border-radius: 0 0.5rem 0.5rem 0; margin-bottom: 0.5rem;
+      font-size: 0.88rem; font-style: italic; color: var(--text-secondary); line-height: 1.5;
+    }
+    .secret::before { content: '\1F512'; position: absolute; left: 0.65rem; top: 0.6rem; font-size: 0.8rem; font-style: normal; }
+    .narrative-full { grid-column: 1 / -1; }
+
+    /* === FACTIONS === */
+    .factions-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.6rem; padding: 1.25rem;
+    }
+    .faction-item {
+      display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.85rem;
+      border-radius: 0.5rem; border-left: 3px solid; font-size: 0.85rem; background: rgba(0,0,0,0.2);
+    }
+    .faction-name { color: var(--text-primary); font-weight: 500; flex: 1; }
+    .faction-relation-badge {
+      font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(0,0,0,0.3);
+    }
+    .faction-hostile { border-color: #dc2626; } .faction-hostile .faction-relation-badge { color: #fca5a5; }
+    .faction-allied { border-color: #16a34a; } .faction-allied .faction-relation-badge { color: #86efac; }
+    .faction-friendly { border-color: #2563eb; } .faction-friendly .faction-relation-badge { color: #93c5fd; }
+    .faction-neutral { border-color: #6b7280; } .faction-neutral .faction-relation-badge { color: #9ca3af; }
+    .faction-unfriendly { border-color: #ea580c; } .faction-unfriendly .faction-relation-badge { color: #fdba74; }
+
+    /* === WATERMARK === */
+    .sheet::after {
+      content: 'Cronicas del Eter y la Raiz'; position: fixed; bottom: 1rem; right: 1.5rem;
+      font-family: var(--font-display); font-size: 0.7rem; color: rgba(var(--accent-rgb), 0.12);
+      letter-spacing: 0.1em; text-transform: uppercase; pointer-events: none;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .ability-grid { grid-template-columns: repeat(3, 1fr); }
+      .factions-grid { grid-template-columns: 1fr; }
+      .info-bar { flex-direction: column; }
+      .header-stats-quick { align-self: flex-start; }
+      .hero-name h1 { font-size: 2rem; }
+      .narrative-grid { grid-template-columns: 1fr; }
+    }
+
+    /* === PRINT === */
+    @media print {
+      body { background: #fff !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { max-width: 100%; padding: 0.5cm; }
+      .sheet::after { display: none; }
+      .card { break-inside: avoid; border-color: #ddd !important; background: #f9f9f9 !important; box-shadow: none !important; }
+      .card:hover { border-color: #ddd !important; box-shadow: none !important; }
+      .card-title { color: #1a1a1a; } .card-title::before { background: #333 !important; box-shadow: none !important; }
+      .hero-banner { animation: none !important; box-shadow: none !important; border-color: #999 !important; }
+      .hero-overlay { background: linear-gradient(to top, #fff 0%, rgba(255,255,255,0.6) 30%, transparent 60%) !important; }
+      .hero-name h1 { color: #1a1a1a !important; text-shadow: none !important; }
+      .hero-name p { color: #555 !important; text-shadow: none !important; }
+      .tag { border-color: #ccc; color: #555; background: #eee; }
+      .description-text, .item-desc { color: #333 !important; }
+      body.glitch-moderate .info-bar { border-left: 3px solid #999 !important; }
+      body.glitch-moderate .hero-name h1 { animation: none !important; }
+      .warning-text { animation: none !important; }
+    }
+
+    /* === GLITCH ANIMATION (moderate) === */
+    @keyframes glitch-text {
+      0%, 85%, 100% { transform: none; opacity: 1; }
+      87% { transform: translate(-3px, 1px) skew(-2deg); opacity: 0.75; color: var(--color-glitch-cyan); }
+      89% { transform: translate(3px, -1px) skew(2deg); opacity: 0.85; color: var(--color-glitch-magenta); }
+      91% { transform: translate(-2px, 2px); opacity: 0.8; }
+      93% { transform: translate(1px, -2px) skew(-1deg); opacity: 0.9; }
+      95% { transform: none; opacity: 1; }
+    }
+    body.glitch-moderate .hero-name h1 { animation: glitch-text 5s infinite; }
+    body.glitch-moderate .info-bar { border-left: 4px solid rgba(var(--accent-rgb), 0.7); padding-left: 1.25rem; }
+    @keyframes warning-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .warning-text { color: #fbbf24 !important; font-weight: 600; animation: warning-pulse 2s infinite; }
+    .danger-text { color: #f87171 !important; font-family: var(--font-mono); }
+  </style>
+</head>
+<body class="glitch-moderate">
+  <div class="sheet">
+
+    <!-- HERO PORTRAIT -->
+    <div class="hero-banner">
+      <img src="../images/characters/Zephyr.png" alt="Zephyr Tormenta Blackforge">
+      <div class="hero-overlay"></div>
+      <div class="hero-name">
+        <h1>Zephyr "Tormenta" Blackforge</h1>
+        <p>El Catalizador del Caos</p>
+      </div>
+    </div>
+
+    <!-- INFO BAR -->
+    <div class="info-bar">
+      <div class="info-bar-content">
+        <div class="header-tags">
+          <span class="tag tag-race">Tiefling</span>
+          <span class="tag tag-class">Hechicero / Artificiero</span>
+          <span class="tag">Tormenta / Artillero</span>
+          <span class="tag tag-level">Nivel 1</span>
+          <span class="tag">Caotico Neutral</span>
+          <span class="tag">Criminal (Pandillero)</span>
+        </div>
+      </div>
+      <div class="header-stats-quick">
+        <div class="quick-stat hp">
+          <span class="quick-stat-icon">&#10084;</span>
+          <span class="quick-stat-value">10/10</span>
+          <span class="quick-stat-label">HP</span>
+        </div>
+        <div class="quick-stat ac">
+          <span class="quick-stat-icon">&#128737;&#65039;</span>
+          <span class="quick-stat-value">13</span>
+          <span class="quick-stat-label">CA</span>
+        </div>
+        <div class="quick-stat prof">
+          <span class="quick-stat-icon">&#9733;</span>
+          <span class="quick-stat-value">+2</span>
+          <span class="quick-stat-label">Comp.</span>
+        </div>
+      </div>
+      <div class="glitch-badge glitch-moderate">Glitch: Moderado</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-grid">
+
+      <!-- Ability Scores (full width) -->
+      <div class="card full-width">
+        <div class="card-title">&#9876; Estadisticas</div>
+        <div class="ability-grid">
+          <div class="ability-score">
+            <span class="ability-label">FUE</span>
+            <span class="ability-value">10</span>
+            <span class="ability-mod mod-zero">+0</span>
+          </div>
+          <div class="ability-score">
+            <span class="ability-label">DES</span>
+            <span class="ability-value">13</span>
+            <span class="ability-mod mod-pos">+1</span>
+          </div>
+          <div class="ability-score">
+            <span class="ability-label">CON</span>
+            <span class="ability-value">14</span>
+            <span class="ability-mod mod-pos">+2</span>
+          </div>
+          <div class="ability-score">
+            <span class="ability-label">INT</span>
+            <span class="ability-value">15</span>
+            <span class="ability-mod mod-pos">+2</span>
+          </div>
+          <div class="ability-score">
+            <span class="ability-label">SAB</span>
+            <span class="ability-value">11</span>
+            <span class="ability-mod mod-zero">+0</span>
+          </div>
+          <div class="ability-score">
+            <span class="ability-label">CAR</span>
+            <span class="ability-value">16</span>
+            <span class="ability-mod mod-pos">+3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="card">
+        <div class="card-title">&#128220; Descripcion</div>
+        <p class="description-text">
+          Fusionado con un canon arcano experimental tras un accidente en los laboratorios clandestinos de Aether-Dyne. Un tiefling artillero inestable que lucha por controlar su poder destructivo. Su pasado como pandillero le da calles y conexiones, pero su fusion con el canon lo convierte en una bomba de relojeria ambulante. Cada disparo canaliza energia de tormenta a traves de su cuerpo, y el rango de fallo critico se expande con cada uso.
+        </p>
+      </div>
+
+      <!-- Role & State -->
+      <div class="card">
+        <div class="card-title">&#9881; Rol y Estado</div>
+        <div class="card-body">
+          <div class="role-primary">DPS / Dano</div>
+          <div class="role-paths" style="margin-bottom: 1.25rem;">
+            <span class="role-path">Sniper Mode</span>
+            <span class="role-path">Cataclysm Mode</span>
+          </div>
+          <div class="special-subtitle">Corrupcion</div>
+          <div class="corruption-indicators">
+            <span class="corruption-badge corruption-hextech">&#9670; Hextech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special: Fused Technology (full-width) -->
+      <div class="card full-width">
+        <div class="card-title">&#128165; Tecnologia Fusionada</div>
+        <div class="card-body">
+          <div class="special-info-row">
+            <span class="special-label">Dispositivo</span>
+            <span class="special-value">Canon Arcano Fusionado</span>
+          </div>
+          <div class="special-info-row">
+            <span class="special-label">Tipo</span>
+            <span class="special-value">Arma</span>
+          </div>
+          <div class="status-bar">
+            <span class="status-bar-label">Nivel Fusion</span>
+            <div class="status-bar-track">
+              <div class="status-bar-fill fusion-fill" style="width: 30%"></div>
+            </div>
+            <span class="status-bar-value" style="color: var(--color-glitch-magenta)">3/10</span>
+          </div>
+          <div class="special-info-row">
+            <span class="special-label">Estabilidad</span>
+            <span class="special-value warning-text">&#9888; Inestable</span>
+          </div>
+          <div class="special-info-row">
+            <span class="special-label">Rango Fallo Critico</span>
+            <span class="special-value danger-text">[1, 2, 3]</span>
+          </div>
+          <div class="special-info-row">
+            <span class="special-label">Red de Canones</span>
+            <span class="special-value" style="color: var(--text-muted)">&#10008; No conectado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEMS (expanded, full-width) -->
+      <div class="card full-width">
+        <div class="card-title">&#128188; Equipo e Items</div>
+        <div class="card-body">
+
+          <!-- Canon Arcano Fusionado -->
+          <div class="item-card">
+            <div class="item-header">
+              <span class="item-name">&#128165; Canon Arcano Fusionado <span class="hextech-badge">Hextech</span></span>
+              <span class="item-rarity rarity-very_rare">Muy raro</span>
+            </div>
+            <div class="item-type">Hextech &middot; Fusionado permanentemente &middot; Requiere sintonizacion &middot; Icor: 75% &middot; Riesgo Glitch: Moderado</div>
+            <p class="item-desc">
+              Canon experimental hecho de chatarra y cristal Hex inestable, fusionado permanentemente con el brazo derecho de Zephyr. Se fusiono durante un robo fallido en un laboratorio abandonado de Aether-Dyne.
+            </p>
+            <div style="margin-bottom: 0.5rem;">
+              <span class="item-damage">&#9876; 1d10 rayo</span>
+            </div>
+            <div class="item-props">
+              <span class="item-prop">Fusionado</span>
+              <span class="item-prop">Fallo Critico 1-3</span>
+              <span class="item-prop">Requiere recarga (accion)</span>
+            </div>
+            <div class="item-meta">
+              <span>&#127981; Experimento abandonado de Aether-Dyne</span>
+            </div>
+            <div class="item-evolution">
+              <div class="item-evolution-title">&#11157; Evolucion: Canon Estabilizado</div>
+              <div class="item-evolution-text">
+                Requisitos: Nivel 7, Liberar a Ingeniera Valeria. Bonus: 1d12 rayo, Fallo Critico 1-2, 2 cargas.
+              </div>
+            </div>
+            <div class="item-evolution">
+              <div class="item-evolution-title">&#11157; Evolucion: Canon del Cataclismo</div>
+              <div class="item-evolution-text">
+                Requisitos: Nivel 10, Desbloquear Modo Cataclismo. Bonus: 2d8 rayo, Modo Cataclismo.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Narrative Arc -->
+      <div class="card full-width">
+        <div class="card-title">&#128220; Arco Narrativo &mdash; Acto 1</div>
+        <div class="narrative-grid">
+          <div class="narrative-section">
+            <h3>&#9654; Objetivos</h3>
+            <ul class="goals-list">
+              <li>Aprender a controlar poder</li>
+              <li>Confrontar culpa por el accidente</li>
+              <li>Desarrollar confianza con el grupo</li>
+            </ul>
+          </div>
+          <div class="narrative-section">
+            <h3>&#128065; Conexiones</h3>
+            <ul class="connections-list">
+              <li>Rex Chispa &mdash; Antiguo companero de pandilla</li>
+            </ul>
+          </div>
+          <div class="narrative-section narrative-full">
+            <h3>&#128274; Secretos</h3>
+            <ul class="secrets-list">
+              <li class="secret">El canon esta conectado a una red mayor de armas experimentales de Aether-Dyne</li>
+              <li class="secret">Su poder puede cerrar grietas planares, pero a un costo devastador</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Factions -->
+      <div class="card full-width">
+        <div class="card-title">&#127984; Relaciones de Faccion</div>
+        <div class="factions-grid">
+          <div class="faction-item faction-hostile">
+            <span class="faction-name">Aether-Dyne</span>
+            <span class="faction-relation-badge">Hostil</span>
+          </div>
+          <div class="faction-item faction-friendly">
+            <span class="faction-name">Resistencia</span>
+            <span class="faction-relation-badge">Amigable</span>
+          </div>
+          <div class="faction-item faction-friendly">
+            <span class="faction-name">Independientes</span>
+            <span class="faction-relation-badge">Amigable</span>
+          </div>
+          <div class="faction-item faction-unfriendly">
+            <span class="faction-name">La Corona</span>
+            <span class="faction-relation-badge">Hostil</span>
+          </div>
+          <div class="faction-item faction-unfriendly">
+            <span class="faction-name">Leales a Vane</span>
+            <span class="faction-relation-badge">Hostil</span>
+          </div>
+          <div class="faction-item faction-neutral">
+            <span class="faction-name">Guardianes</span>
+            <span class="faction-relation-badge">Neutral</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

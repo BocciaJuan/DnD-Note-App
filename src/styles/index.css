@@ -1,0 +1,739 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   ESTILOS BASE - Crónicas del Éter y la Raíz
+   ============================================================================ */
+
+:root {
+  /* Colores del tema */
+  --color-eter: #0ea5e9;
+  --color-raiz: #d946ef;
+  --color-icor: #06b6d4;
+  --color-icor-glow: #67e8f9;
+  --color-hextech-gold: #fbbf24;
+  --color-hextech-brass: #b45309;
+  --color-glitch-cyan: #00ffff;
+  --color-glitch-magenta: #ff00ff;
+  --color-abismo: #1e1b4b;
+  --color-mycelia: #84cc16;
+
+  /* Fondos */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+
+  /* Texto */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-accent: #38bdf8;
+}
+
+/* ============================================================================
+   TIPOGRAFÍA
+   ============================================================================ */
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 600;
+}
+
+code, pre, .mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ============================================================================
+   SCROLLBAR PERSONALIZADA
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ============================================================================
+   EFECTOS DE GLITCH
+   ============================================================================ */
+
+@keyframes glitch-anim {
+  0%, 100% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, 1px);
+  }
+  20% {
+    transform: translate(1px, -1px);
+    filter: hue-rotate(90deg);
+  }
+  30% {
+    transform: translate(0);
+  }
+  40% {
+    transform: translate(1px, 1px);
+  }
+  50% {
+    transform: translate(-1px, 0);
+    filter: hue-rotate(-90deg);
+  }
+  60% {
+    transform: translate(0);
+  }
+  70% {
+    transform: translate(0, 1px);
+  }
+  80% {
+    transform: translate(1px, 0);
+    filter: hue-rotate(45deg);
+  }
+  90% {
+    transform: translate(0);
+  }
+}
+
+/* Animación de glitch con efecto de "interferencia" para tarjetas */
+@keyframes glitch-flicker {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(139, 92, 246, 0);
+  }
+  92% {
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(139, 92, 246, 0);
+  }
+  93% {
+    opacity: 0.8;
+    box-shadow: -2px 0 0 rgba(0, 255, 255, 0.5), 2px 0 0 rgba(255, 0, 255, 0.5);
+  }
+  94% {
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(139, 92, 246, 0);
+  }
+  96% {
+    opacity: 0.9;
+    box-shadow: 1px 0 0 rgba(255, 0, 255, 0.3), -1px 0 0 rgba(0, 255, 255, 0.3);
+  }
+  97% {
+    opacity: 1;
+  }
+}
+
+.glitch-effect {
+  position: relative;
+}
+
+.glitch-effect::before,
+.glitch-effect::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.glitch-effect::before {
+  color: var(--color-glitch-cyan);
+  animation: glitch-anim 0.3s infinite linear alternate-reverse;
+  z-index: -1;
+}
+
+.glitch-effect::after {
+  color: var(--color-glitch-magenta);
+  animation: glitch-anim 0.3s infinite linear alternate;
+  animation-delay: 0.15s;
+  z-index: -2;
+}
+
+/* ============================================================================
+   EFECTO DE BRILLO ICOR
+   ============================================================================ */
+
+.icor-glow {
+  box-shadow: 0 0 10px var(--color-icor-glow),
+              0 0 20px var(--color-icor-glow),
+              0 0 30px var(--color-icor);
+}
+
+.icor-text {
+  text-shadow: 0 0 10px var(--color-icor-glow);
+}
+
+/* ============================================================================
+   TARJETAS DE ENTIDAD
+   ============================================================================ */
+
+.entity-card {
+  @apply bg-slate-800 rounded-lg border border-slate-700 overflow-hidden transition-all duration-300;
+}
+
+.entity-card:hover {
+  @apply border-eter-500 shadow-lg;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+}
+
+.entity-card-header {
+  @apply p-4 border-b border-slate-700;
+}
+
+.entity-card-body {
+  @apply p-4;
+}
+
+/* ============================================================================
+   BOTONES
+   ============================================================================ */
+
+.btn {
+  @apply px-4 py-2 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900;
+}
+
+.btn-primary {
+  @apply bg-eter-600 text-white hover:bg-eter-700 focus:ring-eter-500;
+}
+
+.btn-secondary {
+  @apply bg-slate-700 text-slate-200 hover:bg-slate-600 focus:ring-slate-500;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+}
+
+.btn-success {
+  @apply bg-lime-600 text-white hover:bg-lime-700 focus:ring-lime-500;
+}
+
+/* ============================================================================
+   INPUTS
+   ============================================================================ */
+
+.input {
+  @apply w-full px-3 py-2 bg-slate-800 border border-slate-600 rounded-md text-slate-100 placeholder-slate-500
+         focus:outline-none focus:ring-2 focus:ring-eter-500 focus:border-transparent;
+}
+
+.input-label {
+  @apply block text-sm font-medium text-slate-300 mb-1;
+}
+
+/* ============================================================================
+   BADGES
+   ============================================================================ */
+
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-eter {
+  @apply bg-eter-900 text-eter-200;
+}
+
+.badge-raiz {
+  @apply bg-raiz-900 text-raiz-200;
+}
+
+.badge-icor {
+  @apply bg-cyan-900 text-cyan-200;
+}
+
+.badge-hextech {
+  @apply bg-amber-900 text-amber-200;
+}
+
+.badge-glitch {
+  @apply bg-purple-900 text-purple-200;
+}
+
+.badge-abismo {
+  @apply bg-indigo-900 text-indigo-200;
+}
+
+.badge-mycelia {
+  @apply bg-lime-900 text-lime-200;
+}
+
+/* ============================================================================
+   SIDEBAR
+   ============================================================================ */
+
+.sidebar {
+  @apply fixed left-0 top-0 h-full w-64 bg-slate-900 border-r border-slate-800 z-40;
+}
+
+.sidebar-item {
+  @apply flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer;
+}
+
+.sidebar-item.active {
+  @apply bg-eter-900/50 text-eter-400 border-l-2 border-eter-500;
+}
+
+/* ============================================================================
+   LOADING SPINNER
+   ============================================================================ */
+
+.spinner {
+  @apply animate-spin rounded-full border-4 border-slate-600 border-t-eter-500;
+}
+
+/* ============================================================================
+   TOOLTIP
+   ============================================================================ */
+
+.tooltip {
+  @apply absolute z-50 px-2 py-1 text-sm bg-slate-800 text-slate-200 rounded shadow-lg border border-slate-700;
+}
+
+/* ============================================================================
+   MODAL
+   ============================================================================ */
+
+.modal-overlay {
+  @apply fixed inset-0 bg-black/70 z-50 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-slate-900 rounded-lg shadow-xl border border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-y-auto;
+}
+
+/* ============================================================================
+   MARKDOWN CONTENT
+   ============================================================================ */
+
+.markdown-content {
+  @apply text-slate-300 max-w-none leading-relaxed;
+}
+
+.markdown-content h1 {
+  @apply text-2xl font-display text-eter-400;
+}
+
+.markdown-content h2 {
+  @apply text-xl font-display text-eter-500;
+}
+
+.markdown-content h3 {
+  @apply text-lg font-display text-slate-200;
+}
+
+.markdown-content a {
+  @apply text-eter-400 hover:text-eter-300;
+}
+
+.markdown-content code {
+  @apply bg-slate-800 px-1 rounded text-cyan-300;
+}
+
+.markdown-content pre {
+  @apply bg-slate-800 rounded-lg border border-slate-700;
+}
+
+/* ============================================================================
+   HEATMETER (TERMÓMETRO)
+   ============================================================================ */
+
+.heatmeter {
+  @apply relative w-8 h-48 bg-slate-800 rounded-full overflow-hidden border-2 border-slate-600;
+}
+
+.heatmeter-fill {
+  @apply absolute bottom-0 left-0 right-0 transition-all duration-500 ease-out;
+}
+
+.heatmeter-cold {
+  @apply bg-gradient-to-t from-cyan-500 to-cyan-400;
+}
+
+.heatmeter-cool {
+  @apply bg-gradient-to-t from-blue-500 to-cyan-400;
+}
+
+.heatmeter-warm {
+  @apply bg-gradient-to-t from-yellow-500 to-orange-400;
+}
+
+.heatmeter-hot {
+  @apply bg-gradient-to-t from-red-600 to-orange-500;
+}
+
+.heatmeter-critical {
+  @apply bg-gradient-to-t from-white via-red-400 to-orange-500;
+  animation: pulse 0.5s infinite;
+}
+
+/* ============================================================================
+   ANIMACIONES ADICIONALES
+   ============================================================================ */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* ============================================================================
+   FACCIONES - COLORES ESPECÍFICOS
+   ============================================================================ */
+
+.faction-aether-dyne {
+  @apply border-amber-600 bg-amber-950/30;
+}
+
+.faction-corona {
+  @apply border-yellow-500 bg-yellow-950/30;
+}
+
+.faction-resistencia {
+  @apply border-red-600 bg-red-950/30;
+}
+
+.faction-guardianes {
+  @apply border-green-600 bg-green-950/30;
+}
+
+.faction-branquiales {
+  @apply border-cyan-500 bg-cyan-950/30;
+}
+
+.faction-miconidos {
+  @apply border-lime-500 bg-lime-950/30;
+}
+
+/* ============================================================================
+   ESTADOS DE GLITCH - INDICADORES VISUALES
+   ============================================================================ */
+
+.glitch-none {
+  /* Sin efecto */
+}
+
+.glitch-minor {
+  @apply border-l-4 border-glitch-cyan/50;
+}
+
+.glitch-moderate {
+  @apply border-l-4 border-glitch-magenta/70;
+  filter: contrast(1.1);
+}
+
+.glitch-severe {
+  @apply border-l-4 border-purple-500;
+  animation: glitch-flicker 3s infinite;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+.glitch-critical {
+  @apply border-l-4 border-white;
+  animation: glitch-flicker 1s infinite, glitch-anim 0.5s infinite;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================================================
+   EFECTO SCANLINE - Para cuando el Glitch global > 70%
+   ============================================================================ */
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.8;
+  }
+  43% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.3;
+  }
+  46% {
+    opacity: 1;
+  }
+}
+
+@keyframes distort {
+  0%, 100% {
+    transform: skewX(0deg);
+  }
+  30% {
+    transform: skewX(0.5deg);
+  }
+  60% {
+    transform: skewX(-0.5deg);
+  }
+}
+
+.glitch-scanline {
+  position: relative;
+  animation: distort 3s ease-in-out infinite;
+}
+
+.glitch-scanline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 255, 0.03) 0px,
+    rgba(0, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 100;
+  animation: flicker 4s infinite;
+}
+
+.glitch-scanline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 0, 255, 0.3),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 101;
+  animation: scanline 3s linear infinite;
+}
+
+/* Clase para el body cuando el glitch es intenso */
+body.glitch-intense {
+  animation: flicker 5s infinite;
+}
+
+body.glitch-intense::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 255, 0.02) 0px,
+    rgba(0, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================================
+   BADGE DE SUCCESS
+   ============================================================================ */
+
+.badge-success {
+  @apply bg-green-900 text-green-200;
+}
+
+/* ============================================================================
+   FORM GROUP
+   ============================================================================ */
+
+.form-group {
+  @apply space-y-1;
+}
+
+/* ============================================================================
+   CARD SYSTEM - Animaciones y estilos para mazos de cartas
+   ============================================================================ */
+
+@keyframes card-flip {
+  0% {
+    transform: perspective(600px) rotateY(180deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: perspective(600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes card-glow-positive {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3), 0 0 20px rgba(251, 191, 36, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.5), 0 0 40px rgba(251, 191, 36, 0.2);
+  }
+}
+
+@keyframes card-glow-negative {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.3), 0 0 20px rgba(124, 58, 237, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 40px rgba(124, 58, 237, 0.2);
+  }
+}
+
+@keyframes card-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes critical-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.6), 0 0 60px rgba(251, 191, 36, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fumble-shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-3px) rotate(-1deg); }
+  20% { transform: translateX(3px) rotate(1deg); }
+  30% { transform: translateX(-2px) rotate(-0.5deg); }
+  40% { transform: translateX(2px) rotate(0.5deg); }
+  50% { transform: translateX(0); }
+}
+
+.animate-card-flip {
+  animation: card-flip 0.6s ease-out;
+}
+
+.card-glow-positive {
+  animation: card-glow-positive 2s ease-in-out infinite;
+}
+
+.card-glow-negative {
+  animation: card-glow-negative 2s ease-in-out infinite;
+}
+
+.card-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: card-shimmer 3s linear infinite;
+}
+
+.critical-card {
+  animation: critical-pulse 1.5s ease-in-out infinite;
+}
+
+.fumble-card {
+  animation: fumble-shake 0.5s ease-in-out;
+}
+
+/* Tarot card reversed indicator */
+.tarot-reversed {
+  filter: hue-rotate(180deg);
+}
+
+/* Card back pattern */
+.card-back-pattern {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.02) 5px,
+      rgba(255, 255, 255, 0.02) 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.02) 5px,
+      rgba(255, 255, 255, 0.02) 10px
+    );
+}

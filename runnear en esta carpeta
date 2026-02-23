@@ -1,0 +1,5 @@
+cd "D:\Cosas\DnDapp\cronicas-app"
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+npm run dev

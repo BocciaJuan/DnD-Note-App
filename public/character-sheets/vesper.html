@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vesper "Sombra" Moonwhisper - Cronicas del Eter y la Raiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-accent: #38bdf8;
+      --color-eter: #0ea5e9;
+      --color-raiz: #d946ef;
+      --color-icor: #06b6d4;
+      --color-icor-glow: #67e8f9;
+      --color-hextech-gold: #fbbf24;
+      --color-hextech-brass: #b45309;
+      --color-glitch-cyan: #00ffff;
+      --color-glitch-magenta: #ff00ff;
+      --color-mycelia: #84cc16;
+      --color-abismo: #7c3aed;
+      --accent: #d946ef;
+      --accent-rgb: 217, 70, 239;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(ellipse at 25% 35%, rgba(217, 70, 239, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 65%, rgba(124, 58, 237, 0.03) 0%, transparent 50%);
+    }
+
+    .sheet { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* === HEADER === */
+    .sheet-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--bg-tertiary);
+      margin-bottom: 1.5rem; position: relative;
+      border-left: 4px solid rgba(var(--accent-rgb), 0.5);
+      padding-left: 1rem;
+    }
+    .header-content { flex: 1; }
+    .character-name {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 800;
+      color: var(--text-primary); line-height: 1.1;
+      text-shadow: 0 0 30px rgba(var(--accent-rgb), 0.3); letter-spacing: 0.02em;
+    }
+    .character-title {
+      font-family: var(--font-display); font-size: 1rem; color: var(--accent);
+      font-weight: 500; margin-top: 0.25rem; letter-spacing: 0.05em;
+      text-shadow: 0 0 15px rgba(var(--accent-rgb), 0.4);
+    }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.65rem; padding: 0.2rem 0.6rem;
+      border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;
+      border: 1px solid var(--bg-tertiary); background: rgba(0,0,0,0.3); color: var(--text-secondary);
+    }
+    .tag-class { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); }
+    .tag-race { color: var(--color-eter); border-color: rgba(14, 165, 233, 0.3); }
+    .tag-level { color: #4ade80; border-color: rgba(74, 222, 128, 0.3); }
+
+    .header-stats-quick { display: flex; gap: 1rem; flex-shrink: 0; }
+    .quick-stat {
+      text-align: center; padding: 0.75rem 1rem; background: var(--bg-secondary);
+      border: 1px solid var(--bg-tertiary); border-radius: 0.75rem; min-width: 70px;
+    }
+    .quick-stat-icon { display: block; font-size: 1.2rem; margin-bottom: 0.1rem; }
+    .quick-stat-value {
+      display: block; font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 700; color: var(--text-primary);
+    }
+    .quick-stat-label {
+      display: block; font-family: var(--font-mono); font-size: 0.6rem;
+      color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .quick-stat.hp .quick-stat-value { color: #4ade80; }
+    .quick-stat.ac .quick-stat-value { color: var(--color-eter); }
+    .quick-stat.prof .quick-stat-value { color: var(--accent); }
+
+    .glitch-badge {
+      position: absolute; top: 0; right: 0; font-family: var(--font-mono);
+      font-size: 0.65rem; padding: 0.2rem 0.65rem; border-radius: 9999px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .glitch-minor { color: #22d3ee; background: rgba(6,182,212,0.2); border: 1px solid rgba(6,182,212,0.3); }
+
+    /* === COLUMNS === */
+    .columns { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; }
+
+    /* === CARDS === */
+    .card {
+      background: var(--bg-secondary); border: 1px solid var(--bg-tertiary);
+      border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      border-color: rgba(var(--accent-rgb), 0.4);
+      box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.08);
+    }
+    .card-title {
+      font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+      color: var(--text-primary); padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--bg-tertiary); display: flex;
+      align-items: center; gap: 0.5rem; letter-spacing: 0.03em;
+    }
+    .card-title::before {
+      content: ''; width: 3px; height: 1.2em; background: var(--accent);
+      border-radius: 2px; box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.5); flex-shrink: 0;
+    }
+    .card-body { padding: 1rem; }
+
+    /* === PORTRAIT === */
+    .portrait-frame {
+      position: relative; aspect-ratio: 1; border-radius: 0.75rem; overflow: hidden;
+      border: 2px solid rgba(var(--accent-rgb), 0.5); margin-bottom: 1.5rem;
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portrait-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+      background: linear-gradient(transparent, rgba(var(--accent-rgb), 0.1), var(--bg-primary));
+      pointer-events: none;
+    }
+    .portrait-frame::before, .portrait-frame::after {
+      content: ''; position: absolute; width: 24px; height: 24px;
+      border: 2px solid var(--accent); z-index: 2; opacity: 0.7;
+    }
+    .portrait-frame::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .portrait-frame::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.2), inset 0 0 20px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.4), 0 0 60px rgba(var(--accent-rgb), 0.1), inset 0 0 20px rgba(0,0,0,0.5); }
+    }
+
+    /* === ABILITY SCORES === */
+    .ability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 1rem; }
+    .ability-score {
+      background: rgba(0,0,0,0.3); border: 1px solid var(--bg-tertiary);
+      border-radius: 0.5rem; padding: 0.6rem 0.4rem; text-align: center;
+      transition: border-color 0.2s ease;
+    }
+    .ability-score:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+    .ability-label {
+      display: block; font-family: var(--font-mono); font-size: 0.6rem;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-secondary);
+    }
+    .ability-value { display: block; font-size: 1.6rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .ability-mod { display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; margin-top: 0.1rem; }
+    .mod-pos { color: #4ade80; } .mod-neg { color: #f87171; } .mod-zero { color: var(--text-secondary); }
+
+    /* === ITEMS === */
+    .items-list { list-style: none; padding: 1rem; }
+    .items-list li {
+      display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.6rem;
+      border-radius: 0.5rem; margin-bottom: 0.35rem; background: rgba(0,0,0,0.2);
+      border: 1px solid transparent; transition: border-color 0.2s; font-size: 0.85rem;
+    }
+    .items-list li:hover { border-color: rgba(var(--accent-rgb), 0.3); }
+    .item-icon { font-size: 1.1rem; width: 1.5rem; text-align: center; flex-shrink: 0; }
+    .item-name { color: var(--text-primary); }
+
+    /* === ROLE === */
+    .role-card .card-body { padding: 1rem; }
+    .role-primary { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; }
+    .role-paths { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .role-path {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 0.3rem 0.7rem;
+      border-radius: 0.5rem; background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.25); color: rgba(var(--accent-rgb), 1);
+    }
+
+    /* === DESCRIPTION === */
+    .description-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; padding: 1rem; }
+
+    /* === SPECIAL MECHANIC === */
+    .special-info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .special-info-row:last-child { border-bottom: none; }
+    .special-label { font-size: 0.8rem; color: var(--text-secondary); }
+    .special-value { font-size: 0.85rem; color: var(--text-primary); font-weight: 500; }
+    .special-section { margin-top: 0.75rem; }
+    .special-subtitle {
+      font-family: var(--font-display); font-size: 0.75rem; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;
+    }
+    .special-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag-infiltrated { color: var(--color-raiz); background: rgba(217,70,239,0.12); border-color: rgba(217,70,239,0.3); }
+
+    /* Identity card styling */
+    .identity-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .identity-card {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(var(--accent-rgb), 0.2);
+      border-radius: 0.5rem;
+      padding: 0.6rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .identity-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.5);
+      transform: translateY(-2px);
+    }
+
+    .identity-card-icon {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .identity-card-name {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .identity-card-role {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* === NARRATIVE === */
+    .narrative-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem; }
+    .narrative-section h3 {
+      font-family: var(--font-display); font-size: 0.75rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .goals-list, .connections-list { list-style: none; padding: 0; }
+    .goals-list li, .connections-list li {
+      font-size: 0.8rem; color: var(--text-secondary); padding: 0.35rem 0;
+      padding-left: 1.2rem; position: relative; line-height: 1.4;
+    }
+    .goals-list li::before { content: '\25B9'; position: absolute; left: 0; color: var(--accent); }
+    .connections-list li::before { content: '\25CB'; position: absolute; left: 0; color: var(--accent); }
+    .secrets-list { list-style: none; padding: 0; }
+    .secret {
+      position: relative; padding: 0.5rem 0.75rem 0.5rem 2rem;
+      background: rgba(var(--accent-rgb), 0.05); border-left: 3px solid rgba(var(--accent-rgb), 0.3);
+      border-radius: 0 0.5rem 0.5rem 0; margin-bottom: 0.4rem;
+      font-size: 0.8rem; font-style: italic; color: var(--text-secondary); line-height: 1.4;
+    }
+    .secret::before { content: '\1F512'; position: absolute; left: 0.5rem; top: 0.45rem; font-size: 0.75rem; font-style: normal; }
+    .narrative-full { grid-column: 1 / -1; }
+
+    /* === FACTIONS === */
+    .sheet-footer { margin-top: 0; }
+    .factions-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.5rem; padding: 1rem;
+    }
+    .faction-item {
+      display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem; border-left: 3px solid; font-size: 0.8rem; background: rgba(0,0,0,0.2);
+    }
+    .faction-name { color: var(--text-primary); font-weight: 500; flex: 1; }
+    .faction-relation-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 0.15rem 0.5rem; border-radius: 9999px; background: rgba(0,0,0,0.3);
+    }
+    .faction-hostile { border-color: #dc2626; } .faction-hostile .faction-relation-badge { color: #fca5a5; }
+    .faction-allied { border-color: #16a34a; } .faction-allied .faction-relation-badge { color: #86efac; }
+    .faction-friendly { border-color: #2563eb; } .faction-friendly .faction-relation-badge { color: #93c5fd; }
+    .faction-neutral { border-color: #6b7280; } .faction-neutral .faction-relation-badge { color: #9ca3af; }
+    .faction-unfriendly { border-color: #ea580c; } .faction-unfriendly .faction-relation-badge { color: #fdba74; }
+
+    /* === WATERMARK === */
+    .sheet::after {
+      content: 'Cronicas del Eter y la Raiz'; position: fixed; bottom: 1rem; right: 1.5rem;
+      font-family: var(--font-display); font-size: 0.65rem; color: rgba(var(--accent-rgb), 0.15);
+      letter-spacing: 0.1em; text-transform: uppercase; pointer-events: none;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .columns { grid-template-columns: 1fr; }
+      .portrait-frame { max-width: 320px; margin: 0 auto; }
+      .factions-grid { grid-template-columns: 1fr; }
+      .sheet-header { flex-direction: column; }
+      .header-stats-quick { align-self: flex-start; }
+      .character-name { font-size: 1.8rem; }
+      .narrative-grid { grid-template-columns: 1fr; }
+      .identity-cards { grid-template-columns: 1fr; }
+    }
+
+    /* === PRINT === */
+    @media print {
+      body { background: #fff !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { max-width: 100%; padding: 0.5cm; }
+      .sheet::after { display: none; }
+      .card { break-inside: avoid; border-color: #ddd !important; background: #f9f9f9 !important; box-shadow: none !important; }
+      .card:hover { border-color: #ddd !important; box-shadow: none !important; }
+      .card-title { color: #1a1a1a; }
+      .card-title::before { background: #333 !important; box-shadow: none !important; }
+      .portrait-frame { animation: none !important; box-shadow: none !important; border-color: #999 !important; }
+      .portrait-overlay { display: none; }
+      .character-name { color: #1a1a1a !important; text-shadow: none !important; }
+      .character-title { color: #555 !important; text-shadow: none !important; }
+      .tag { border-color: #ccc; color: #555; background: #eee; }
+      .sheet-header { border-left: 3px solid #999 !important; }
+      .identity-card { border-color: #ccc !important; background: #eee !important; }
+    }
+  </style>
+</head>
+<body class="glitch-minor">
+  <div class="sheet">
+
+    <!-- HEADER -->
+    <header class="sheet-header">
+      <div class="header-content">
+        <h1 class="character-name">Vesper "Sombra" Moonwhisper</h1>
+        <p class="character-title">La Mascara de Mil Rostros</p>
+        <div class="header-tags">
+          <span class="tag tag-race">Cambiante (Shapeshifter)</span>
+          <span class="tag tag-class">Bardo</span>
+          <span class="tag">Colegio de la Elocuencia</span>
+          <span class="tag tag-level">Nivel 1</span>
+          <span class="tag">Neutral</span>
+          <span class="tag">Espia</span>
+        </div>
+      </div>
+      <div class="header-stats-quick">
+        <div class="quick-stat hp">
+          <span class="quick-stat-icon">&#10084;</span>
+          <span class="quick-stat-value">9/9</span>
+          <span class="quick-stat-label">HP</span>
+        </div>
+        <div class="quick-stat ac">
+          <span class="quick-stat-icon">&#128737;&#65039;</span>
+          <span class="quick-stat-value">13</span>
+          <span class="quick-stat-label">CA</span>
+        </div>
+        <div class="quick-stat prof">
+          <span class="quick-stat-icon">&#9733;</span>
+          <span class="quick-stat-value">+2</span>
+          <span class="quick-stat-label">Comp.</span>
+        </div>
+      </div>
+      <div class="glitch-badge glitch-minor">Glitch: Menor</div>
+    </header>
+
+    <!-- COLUMNS -->
+    <div class="columns">
+
+      <!-- LEFT COLUMN -->
+      <div class="col-left">
+        <div class="portrait-frame">
+          <img src="../images/characters/Vesper.png" alt="Vesper Sombra Moonwhisper">
+          <div class="portrait-overlay"></div>
+        </div>
+
+        <!-- Ability Scores -->
+        <div class="card">
+          <div class="card-title">&#9876; Estadisticas</div>
+          <div class="ability-grid">
+            <div class="ability-score">
+              <span class="ability-label">FUE</span>
+              <span class="ability-value">8</span>
+              <span class="ability-mod mod-neg">-1</span>
+            </div>
+            <div class="ability-score">
+              <span class="ability-label">DES</span>
+              <span class="ability-value">14</span>
+              <span class="ability-mod mod-pos">+2</span>
+            </div>
+            <div class="ability-score">
+              <span class="ability-label">CON</span>
+              <span class="ability-value">12</span>
+              <span class="ability-mod mod-pos">+1</span>
+            </div>
+            <div class="ability-score">
+              <span class="ability-label">INT</span>
+              <span class="ability-value">13</span>
+              <span class="ability-mod mod-pos">+1</span>
+            </div>
+            <div class="ability-score">
+              <span class="ability-label">SAB</span>
+              <span class="ability-value">11</span>
+              <span class="ability-mod mod-zero">+0</span>
+            </div>
+            <div class="ability-score">
+              <span class="ability-label">CAR</span>
+              <span class="ability-value">17</span>
+              <span class="ability-mod mod-pos">+3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equipment -->
+        <div class="card">
+          <div class="card-title">&#128188; Equipo e Items</div>
+          <ul class="items-list">
+            <li>
+              <span class="item-icon">&#127917;</span>
+              <span class="item-name">Kit de Disfraces</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role -->
+        <div class="card role-card">
+          <div class="card-title">&#9881; Rol en el Grupo</div>
+          <div class="card-body">
+            <div class="role-primary">Cara / Espia</div>
+            <div class="role-paths">
+              <span class="role-path">Diplomacia</span>
+              <span class="role-path">Infiltracion</span>
+              <span class="role-path">Manipulacion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-right">
+
+        <!-- Description -->
+        <div class="card">
+          <div class="card-title">&#128220; Descripcion</div>
+          <p class="description-text">
+            Espia politico con identidad secreta y un derecho legitimo al trono de Othloria. Un cambiante que ha pasado tanto tiempo bajo distintas identidades que ya no sabe cual es su verdadera personalidad. Ha trabajado para multiples facciones, incluyendo tanto a los leales a Vane como al Rey Alaric, manteniendo un equilibrio precario entre todas las partes. Su don natural para cambiar de forma, combinado con su elocuencia bardica, lo convierte en el manipulador perfecto &mdash; pero a costa de su propia identidad.
+          </p>
+        </div>
+
+        <!-- Special: Contact Network -->
+        <div class="card">
+          <div class="card-title">&#128373; Red de Contactos</div>
+          <div class="card-body">
+            <div class="special-info-row">
+              <span class="special-label">Identidad Verdadera</span>
+              <span class="special-value" style="color: var(--text-secondary)">&#128064; No Revelada</span>
+            </div>
+            <div class="special-info-row">
+              <span class="special-label">Derecho al Trono</span>
+              <span class="special-value" style="color: var(--color-raiz)">&#128081; Reclamo Legitimo</span>
+            </div>
+
+            <div class="special-section">
+              <h3 class="special-subtitle">Facciones Infiltradas</h3>
+              <div class="special-tags">
+                <span class="tag tag-infiltrated">La Corona</span>
+                <span class="tag tag-infiltrated">Aether-Dyne</span>
+              </div>
+            </div>
+
+            <div class="special-section">
+              <h3 class="special-subtitle">Contactos Clave</h3>
+              <div class="identity-cards">
+                <div class="identity-card">
+                  <span class="identity-card-icon">&#128081;</span>
+                  <span class="identity-card-name">Madame Celeste</span>
+                  <span class="identity-card-role">Mentor</span>
+                </div>
+                <div class="identity-card">
+                  <span class="identity-card-icon">&#128100;</span>
+                  <span class="identity-card-name">Rey Alaric</span>
+                  <span class="identity-card-role">Monarca</span>
+                </div>
+                <div class="identity-card">
+                  <span class="identity-card-icon">&#128100;</span>
+                  <span class="identity-card-name">Lord Vane</span>
+                  <span class="identity-card-role">Rival Politico</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrative Arc -->
+        <div class="card">
+          <div class="card-title">&#128220; Arco Narrativo &mdash; Acto 1</div>
+          <div class="narrative-grid">
+            <div class="narrative-section">
+              <h3>&#9654; Objetivos</h3>
+              <ul class="goals-list">
+                <li>Desarrollar confianza con el grupo</li>
+                <li>Primera confrontacion con identidad verdadera</li>
+              </ul>
+            </div>
+            <div class="narrative-section">
+              <h3>&#128065; Conexiones</h3>
+              <ul class="connections-list">
+                <li>Madame Celeste</li>
+                <li>Rey Alaric</li>
+                <li>Lord Vane</li>
+              </ul>
+            </div>
+            <div class="narrative-section narrative-full">
+              <h3>&#128274; Secretos</h3>
+              <ul class="secrets-list">
+                <li class="secret">Tiene derecho legitimo al trono de Othloria</li>
+                <li class="secret">Ha trabajado simultaneamente para Lord Vane y el Rey Alaric, traicionando a ambos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER: Factions -->
+    <footer class="sheet-footer">
+      <div class="card">
+        <div class="card-title">&#127984; Relaciones de Faccion</div>
+        <div class="factions-grid">
+          <div class="faction-item faction-neutral">
+            <span class="faction-name">Aether-Dyne</span>
+            <span class="faction-relation-badge">Neutral</span>
+          </div>
+          <div class="faction-item faction-neutral">
+            <span class="faction-name">La Corona</span>
+            <span class="faction-relation-badge">Neutral</span>
+          </div>
+          <div class="faction-item faction-friendly">
+            <span class="faction-name">Resistencia</span>
+            <span class="faction-relation-badge">Amigable</span>
+          </div>
+          <div class="faction-item faction-friendly">
+            <span class="faction-name">Independientes</span>
+            <span class="faction-relation-badge">Amigable</span>
+          </div>
+          <div class="faction-item faction-neutral">
+            <span class="faction-name">Guardianes</span>
+            <span class="faction-relation-badge">Neutral</span>
+          </div>
+          <div class="faction-item faction-neutral">
+            <span class="faction-name">Leales a Vane</span>
+            <span class="faction-relation-badge">Neutral</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
